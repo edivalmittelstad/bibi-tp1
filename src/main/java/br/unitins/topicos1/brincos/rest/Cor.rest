@@ -1,0 +1,16 @@
+
+
+############ GET ALL COLORS ############
+GET http://localhost:8080/cor
+
+
+############ GET COLOR BY ID ############
+GET http://localhost:8080/cor/1
+
+############ CREATE NEW COLOR ############
+POST http://localhost:8080/cor
+Content-Type: application/json
+
+{
+    "nome": "Dourado"
+}

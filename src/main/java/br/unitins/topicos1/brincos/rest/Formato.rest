@@ -1,0 +1,16 @@
+
+
+############ GET ALL FORMATO ############
+GET http://localhost:8080/formato
+
+
+############ GET FORMATO BY ID ############
+GET http://localhost:8080/formato/1
+
+############ CREATE NEW FORMATO ############
+POST http://localhost:8080/formato
+Content-Type: application/json
+
+{
+    "nome": "Redondo"
+}

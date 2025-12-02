@@ -1,0 +1,19 @@
+
+########### GET ALL BRINCOS ###########
+GET http://localhost:8080/brincos
+
+
+########### GET BRINCO BY ID ###########
+GET http://localhost:8080/brincos/1
+
+########### CREATE NEW BRINCO ###########
+POST http://localhost:8080/brincos
+Content-Type: application/json
+
+{
+    "nome": "Brinco Luxo",
+    "tamanho": 5,
+    "idCor": 1, 
+    "idFormato": 1,
+    "idMaterial": 1
+}
