@@ -3,12 +3,12 @@ package br.unitins.topicos1.brincos.dto;
 import br.unitins.topicos1.brincos.model.Perfil;
 import br.unitins.topicos1.brincos.model.Usuario;
 
-public record UsuarioResponseDTO(Long id, String login, String senha, Perfil perfil) {
+public record UsuarioDTOResponse(Long id, String login, String senha, Perfil perfil) {
 
-    public static UsuarioResponseDTO valueOf(Usuario usuario) {
+    public static UsuarioDTOResponse valueOf(Usuario usuario) {
         if (usuario == null)
             return null;
-        return new UsuarioResponseDTO (
+        return new UsuarioDTOResponse (
             usuario.getId(), 
             usuario.getLogin(), 
             usuario.getSenha(),

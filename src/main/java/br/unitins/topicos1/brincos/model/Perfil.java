@@ -2,8 +2,8 @@ package br.unitins.topicos1.brincos.model;
 
 public enum Perfil {
 
-    ADM (1l, "Administrador"),
-    USER (2l, "Usuário");
+    Admin (1l, "Administrador"),
+    User (2l, "Usuário");
 
     public final Long ID;
     public final String LABEL;

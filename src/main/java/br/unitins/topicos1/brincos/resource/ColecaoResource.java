@@ -2,9 +2,12 @@ package br.unitins.topicos1.brincos.resource;
 
 import java.util.List;
 
+import org.eclipse.microprofile.openapi.annotations.security.SecurityRequirement;
+
 import br.unitins.topicos1.brincos.dto.ColecaoDTO;
 import br.unitins.topicos1.brincos.dto.ColecaoDTOResponse;
 import br.unitins.topicos1.brincos.service.ColecaoService;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -34,17 +37,23 @@ public class ColecaoResource {
         return service.findByNome(nome);
     }
 
+    @SecurityRequirement(name = "unitins-jwt")
+    @RolesAllowed("User")
     @POST
     public ColecaoDTOResponse incluir(ColecaoDTO dto) {
         return service.create(dto);
     }
 
+    @SecurityRequirement(name = "unitins-jwt")
+    @RolesAllowed("User")
     @PUT
     @Path("/{id}")
     public void alterar(Long id, ColecaoDTO dto) {
         service.update(id, dto);
     }
 
+    @SecurityRequirement(name = "unitins-jwt")
+    @RolesAllowed("User")
     @DELETE
     @Path("/{id}")
     public void apagar(Long id) {

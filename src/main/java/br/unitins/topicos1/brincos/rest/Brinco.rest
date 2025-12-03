@@ -11,8 +11,8 @@ POST http://localhost:8080/brincos
 Content-Type: application/json
 
 {
-    "nome": "Brinco Luxo",
-    "tamanho": 5,
+    "nome": "Brinco Luxo2",
+    "tamanho": 10,
     "idCor": 1, 
     "idFormato": 1,
     "idMaterial": 1

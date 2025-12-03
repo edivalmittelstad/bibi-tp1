@@ -1,0 +1,19 @@
+
+
+
+############ GET ALL USUARIO ############
+GET http://localhost:8080/usuario
+
+
+############ GET USUARIO BY ID ############
+GET http://localhost:8080/usuario/1
+
+############ CREATE NEW USUARIO ############
+POST http://localhost:8080/usuario
+Content-Type: application/json
+
+{
+    "login": "edival123",
+    "senha": "senha123",
+    "idPerfil": 1
+}

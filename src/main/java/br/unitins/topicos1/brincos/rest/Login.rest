@@ -1,0 +1,9 @@
+
+############ LOGIN ############
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "login": "edival123",
+    "senha": "senha123"
+}

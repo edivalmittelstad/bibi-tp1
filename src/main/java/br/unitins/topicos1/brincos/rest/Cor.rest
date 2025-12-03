@@ -1,8 +1,20 @@
 
+############ LOGIN ############
+# @name Login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "login": "edival123",
+    "senha": "senha123"
+}
+
+@TOKEN = {{Login.response.body.token}}
+
 
 ############ GET ALL COLORS ############
 GET http://localhost:8080/cor
-
+Authorization: Bearer {{TOKEN}}
 
 ############ GET COLOR BY ID ############
 GET http://localhost:8080/cor/1

@@ -2,9 +2,12 @@ package br.unitins.topicos1.brincos.resource;
 
 import java.util.List;
 
+import org.eclipse.microprofile.openapi.annotations.security.SecurityRequirement;
+
 import br.unitins.topicos1.brincos.dto.PiercingDTO;
 import br.unitins.topicos1.brincos.dto.PiercingDTOResponse;
 import br.unitins.topicos1.brincos.service.PiercingService;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.Consumes;
@@ -35,12 +38,16 @@ public class PiercingResource {
         return service.findByCor(cor);
     }
 
+    @SecurityRequirement(name = "unitins-jwt")
+    @RolesAllowed("User")
     @POST
     @Transactional
     public PiercingDTOResponse incluir(PiercingDTO dto){
         return service.create(dto);
     }
 
+    @SecurityRequirement(name = "unitins-jwt")
+    @RolesAllowed("User")
     @PUT
     @Path("/{id}")
     @Transactional
@@ -48,6 +55,8 @@ public class PiercingResource {
         service.update(id, dto);
     }
 
+    @SecurityRequirement(name = "unitins-jwt")
+    @RolesAllowed("User")
     @DELETE
     @Path("/{id}")
     @Transactional
