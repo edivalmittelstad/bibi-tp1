@@ -1,5 +1,18 @@
 
 
+############ LOGIN ############
+# @name Login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "login": "edival123",
+    "senha": "senha123"
+}
+
+@TOKEN = {{Login.response.body.token}}
+
+
 ############ GET ALL MATERIAL ############
 GET http://localhost:8080/material
 
@@ -10,6 +23,7 @@ GET http://localhost:8080/material/1
 ############ CREATE NEW MATERIAL ############
 POST http://localhost:8080/material
 Content-Type: application/json
+Authorization: Bearer {{TOKEN}}
 
 {
     "nome": "Latão"
